@@ -20,7 +20,7 @@ class TemperatureData:
 
 
 def write_celsius_values_in_timeframe_to_log(start: datetime, end: datetime) -> None:
-    data = []
+    data: list[TemperatureData] = []
     for line in (DIR / "values.csv").read_text().splitlines():
         data.append(TemperatureData.from_csv(line))
 
